@@ -1,5 +1,5 @@
 
-package com.dimond.dwellingdepth;
+package dwellingdepth;
 
 import org.slf4j.Logger;
 

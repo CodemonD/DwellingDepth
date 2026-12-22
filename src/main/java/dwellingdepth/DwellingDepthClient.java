@@ -1,4 +1,4 @@
-package com.dimond.dwellingdepth;
+package dwellingdepth;
 
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
