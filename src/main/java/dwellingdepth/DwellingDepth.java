@@ -1,6 +1,9 @@
 
 package dwellingdepth;
 
+import com.teamabnormals.blueprint.core.util.BiomeUtil;
+import dwellingdepth.worldgen.biome.DwellingDepthBiomeProvider;
+import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -17,9 +20,12 @@ public class DwellingDepth {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public DwellingDepth(IEventBus modEventBus, ModContainer modContainer) {
-
-        // Register the common configuration
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+
+        BiomeUtil.registerBiomeProvider(
+                ResourceLocation.fromNamespaceAndPath(MODID, "twilight_regions"),
+                DwellingDepthBiomeProvider.CODEC
+        );
 
         LOGGER.info("Dwelling Depth initialized.");
     }

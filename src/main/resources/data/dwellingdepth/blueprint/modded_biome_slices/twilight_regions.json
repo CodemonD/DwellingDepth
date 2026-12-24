@@ -1,0 +1,9 @@
+{
+  "levels": [
+    "minecraft:overworld"
+  ],
+  "provider": {
+    "type": "dwellingdepth:twilight_regions"
+  },
+  "weight": 100
+}

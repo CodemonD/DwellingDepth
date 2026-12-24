@@ -27,7 +27,9 @@ sourceSets.main.resources {
 }
 
 repositories {
-    // Add here additional repositories if required by some of the dependencies below.
+    maven {
+        url = "https://maven.teamabnormals.com"
+    }
 }
 
 base {
@@ -116,7 +118,7 @@ configurations {
 }
 
 dependencies {
-    // Example optional mod dependency with JEI
+    implementation("com.teamabnormals:blueprint:1.21.1-8.2.5")
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
     // compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${jei_version}"
@@ -186,5 +188,15 @@ idea {
     module {
         downloadSources = true
         downloadJavadoc = true
+    }
+}
+
+tasks.register("printBlueprintJar") {
+    def blueprintFiles = configurations.compileClasspath
+
+    doLast {
+        blueprintFiles.files
+                .findAll { it.name.toLowerCase().contains("blueprint") }
+                .each { println "BLUEPRINT FILE: ${it}" }
     }
 }
