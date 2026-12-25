@@ -3,6 +3,7 @@ package dwellingdepth;
 
 import com.teamabnormals.blueprint.core.util.BiomeUtil;
 import dwellingdepth.worldgen.biome.DwellingDepthBiomeProvider;
+import dwellingdepth.worldgen.terrain.TerrainDensityFunctions;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 
@@ -26,6 +27,8 @@ public class DwellingDepth {
                 ResourceLocation.fromNamespaceAndPath(MODID, "twilight_regions"),
                 DwellingDepthBiomeProvider.CODEC
         );
+
+        modEventBus.addListener(TerrainDensityFunctions::register);
 
         LOGGER.info("Dwelling Depth initialized.");
     }

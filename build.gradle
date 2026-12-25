@@ -190,13 +190,3 @@ idea {
         downloadJavadoc = true
     }
 }
-
-tasks.register("printBlueprintJar") {
-    def blueprintFiles = configurations.compileClasspath
-
-    doLast {
-        blueprintFiles.files
-                .findAll { it.name.toLowerCase().contains("blueprint") }
-                .each { println "BLUEPRINT FILE: ${it}" }
-    }
-}
